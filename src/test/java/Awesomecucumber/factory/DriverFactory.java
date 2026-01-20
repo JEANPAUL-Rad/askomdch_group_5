@@ -10,7 +10,6 @@ public class DriverFactory {
         System.setProperty("webdriver.chrome.driver","resource/chromedriver.exe");
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-//        driver.get("https://askomdch.com/");
         return driver;
     }
 

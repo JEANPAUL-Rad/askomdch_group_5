@@ -1,10 +1,13 @@
 package Awesomecucumber;
+import Awesomecucumber.constants.EndPoint;
+import Awesomecucumber.constants.MyConstants;
 import Awesomecucumber.domainObjects.BillingDetails;
 import Awesomecucumber.domainObjects.Product;
 import Awesomecucumber.factory.DriverFactory;
 import Awesomecucumber.pages.CartPage;
 import Awesomecucumber.pages.Checkoutpage;
 import Awesomecucumber.pages.StorePage;
+import Awesomecucumber.utils.ConfigLoader;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -19,7 +22,7 @@ public class Steps {
         @Given("I'm on the Store page")
         public void i_m_on_the_store_page() {
             driver = DriverFactory.getDriver();
-            new StorePage(driver).load("https://askomdch.com/store");
+            new StorePage(driver).load(EndPoint.STORE.url);
         }
 
         @When("I add a {product} to the Cart")
@@ -37,7 +40,7 @@ public class Steps {
     @Given("I'm not a customer")
     public void iMNotACustomer() {
         driver = DriverFactory.getDriver();
-        new StorePage(driver).load("https://askomdch.com/store");
+        new StorePage(driver).load(MyConstants.STORE);
     }
 
     @And("my billing details are")

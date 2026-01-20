@@ -6,7 +6,7 @@ import io.cucumber.java.Before;
 import org.openqa.selenium.WebDriver;
 
 public class Hooks {
-    public WebDriver driver;
+    private WebDriver driver;
 
     @Before
     public void before(){

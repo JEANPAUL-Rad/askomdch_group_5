@@ -13,7 +13,7 @@ public class FilteringSteps {
 
     @When("I filter product by category {string}")
     public void i_filter_product_by_category(String category) {
-        StorePage storePage = new StorePage(DriverFactory.getDriver());
+        StorePage storePage = new StorePage(driver);
         storePage.selectFromCategoryDropdown(category);
     }
 
